@@ -1,0 +1,441 @@
+= Space Shooter
+:toc:
+:toc-placement: preamble
+:toclevels: 2
+:icons: font
+:source-highlighter: rouge
+
+A classic Space Invaders-style arcade game for Atari 8-bit computers, written in Atari BASIC.
+
+== Overview
+
+Space Shooter is a retro arcade game where you control a spaceship defending against waves of alien invaders. Destroy all enemies to win!
+
+=== Features
+
+* Classic arcade-style gameplay
+* Sound effects for shooting and explosions
+* Score tracking
+* Enemy wave mechanics with horizontal movement
+* Responsive controls
+* Victory and game over screens
+* Play again option
+
+== System Requirements
+
+=== Hardware
+
+* Atari 400/800/XL/XE computer
+* At least 16K RAM
+* Standard Atari keyboard
+
+=== Software
+
+* Atari BASIC cartridge (or built-in BASIC)
+* Optional: Disk drive for saving/loading
+
+== Installation
+
+=== From Disk
+
+. Insert your Atari BASIC cartridge (if required)
+. Turn on your Atari computer
+. Insert the program disk
+. Type: `LOAD "D:SPACESHT.BAS"`
+. Press `RETURN`
+. Type: `RUN`
+. Press `RETURN`
+
+=== From Cassette
+
+. Insert your Atari BASIC cartridge (if required)
+. Turn on your Atari computer
+. Insert the program cassette
+. Type: `CLOAD`
+. Press `RETURN` and `PLAY` on cassette player
+. After loading, type: `RUN`
+. Press `RETURN`
+
+=== Manual Entry
+
+If typing in the code manually:
+
+. Enter Atari BASIC
+. Type each line exactly as shown
+. Save your work frequently: `SAVE "D:SPACESHT.BAS"`
+. When complete, type: `RUN`
+
+== How to Play
+
+=== Objective
+
+Destroy all 10 alien invaders before they reach you. Each enemy destroyed earns you 10 points.
+
+=== Controls
+
+[cols="1,3"]
+|===
+|Key |Action
+
+|kbd:[A]
+|Move spaceship LEFT
+
+|kbd:[D]
+|Move spaceship RIGHT
+
+|kbd:[SPACE]
+|Fire bullet
+
+|kbd:[Q]
+|Quit game
+|===
+
+=== Game Screen Layout
+
+----
+  ====[ SPACE SHOOTER ]====
+ 
+ SCORE: 0       ENEMIES: 10
+ --------------------------------
+    W  W  W  W  W  W  W  W  W  W    <- Enemies
+ 
+ 
+ 
+                  |                  <- Your bullet
+ 
+ 
+ 
+                  ^                  <- Your ship
+----
+
+=== Gameplay Tips
+
+* Enemies move in a wave pattern, bouncing off screen edges
+* You can only fire one bullet at a time
+* Wait for your bullet to hit or go off-screen before firing again
+* Enemies are worth 10 points each
+* Destroy all 10 enemies to win the game
+
+== Technical Details
+
+=== Game Loop Structure
+
+The game follows a classic game loop architecture:
+
+. *Input Handler* - Reads keyboard for player commands
+. *Bullet Update* - Moves bullet upward each frame
+. *Enemy Movement* - Moves enemy wave horizontally with timing
+. *Collision Detection* - Checks for bullet-enemy hits
+. *Screen Rendering* - Draws all game elements
+
+=== Performance Optimizations
+
+The code includes several optimizations for smooth gameplay:
+
+* **Position Tracking**: Uses `OPX`, `OBY`, `OEX` variables to track old positions
+* **Selective Erasing**: Only erases objects that have moved
+* **Efficient Collision**: Early returns when no collision possible
+* **Skip Dead Enemies**: Doesn't process or draw destroyed enemies
+
+=== Memory Usage
+
+[cols="1,1,2"]
+|===
+|Item |Size |Description
+
+|Program Code
+|~4KB
+|BASIC source code
+
+|Variables
+|~100 bytes
+|Game state variables
+
+|Array E()
+|10 bytes
+|Enemy status array
+
+|Screen Memory
+|960 bytes
+|Graphics 0 text mode
+|===
+
+=== Variable Reference
+
+[cols="1,3"]
+|===
+|Variable |Description
+
+|`PX, PY`
+|Player X and Y position
+
+|`OPX`
+|Old player X for efficient erasing
+
+|`BX, BY`
+|Bullet X and Y position
+
+|`OBY`
+|Old bullet Y for efficient erasing
+
+|`BA`
+|Bullet active flag (0=inactive, 1=active)
+
+|`SC`
+|Current score
+
+|`EC`
+|Enemies remaining count
+
+|`E()`
+|Enemy status array (0=dead, 1=alive)
+
+|`EX, EY`
+|Enemy group X and Y offset
+
+|`OEX`
+|Old enemy X for efficient erasing
+
+|`ED`
+|Enemy direction (+1=right, -1=left)
+
+|`MT`
+|Movement timer for enemy speed
+
+|`GO`
+|Game over flag
+
+|`WN`
+|Win flag
+
+|`K`
+|Keyboard input code
+
+|`EP`
+|Temporary enemy position
+|===
+
+== Code Structure
+
+=== Subroutines
+
+[cols="1,2,3"]
+|===
+|Line |Name |Purpose
+
+|300
+|Input Handler
+|Processes keyboard input
+
+|400
+|Bullet Update
+|Moves and manages bullet
+
+|500
+|Enemy Movement
+|Moves enemy wave with timing
+
+|600
+|Collision Detection
+|Checks bullet-enemy collisions
+
+|700
+|Draw Screen
+|Renders all game elements
+
+|900
+|Game Over Screen
+|Displays end game message
+
+|1000
+|Title Screen
+|Shows intro and instructions
+|===
+
+=== Key POKE Commands
+
+[cols="1,2,3"]
+|===
+|Address |Value |Purpose
+
+|752
+|1
+|Turn off cursor
+
+|764
+|255
+|Clear keyboard buffer
+
+|77
+|0
+|Disable attract mode
+|===
+
+=== Sound Effects
+
+The game uses Atari's POKEY sound chip:
+
+* **Bullet Fire**: `SOUND 0,100,10,4` - Short beep
+* **Enemy Hit**: `SOUND 0,40,10,10` - Lower explosion sound
+* **Game Over**: Ascending tone sequence from 200-250 Hz
+
+== File Information
+
+[cols="1,2"]
+|===
+|Attribute |Value
+
+|Filename
+|`SPACESHT.BAS`
+
+|File Type
+|Atari BASIC source
+
+|File Size
+|~4-5 KB
+
+|Version
+|1.0 (Fixed)
+
+|Date
+|2024
+|===
+
+== Saving Your Game
+
+To save the program to disk:
+
+[source,basic]
+----
+SAVE "D:SPACESHT.BAS"
+----
+
+To save to cassette:
+
+[source,basic]
+----
+CSAVE
+----
+
+Then press `RECORD` and `PLAY` on your cassette recorder.
+
+== Troubleshooting
+
+=== Common Issues
+
+[cols="1,2,2"]
+|===
+|Problem |Cause |Solution
+
+|Game won't start
+|Syntax error during entry
+|Check line numbers and commands carefully
+
+|Flickering graphics
+|Normal on real hardware
+|Not an error - inherent to Atari BASIC speed
+
+|No sound
+|TV/monitor volume too low
+|Increase volume or check audio cable
+
+|Keyboard not responding
+|Key buffer issue
+|Press kbd:[BREAK] then type `CONT`
+
+|"Out of Memory" error
+|Insufficient RAM
+|Remove cartridges, reboot with BASIC only
+|===
+
+=== Debug Mode
+
+To check variable values during gameplay:
+
+. Press kbd:[BREAK] to pause
+. Type `PRINT` followed by variable name
+. Example: `PRINT PX,PY,SC,EC`
+. Type `CONT` to resume
+
+== Version History
+
+=== Version 1.0 (Current)
+
+* Initial release with all bug fixes
+* Optimized rendering for minimal flicker
+* Proper collision detection
+* Efficient memory usage
+* Sound effects for all actions
+
+=== Known Limitations
+
+* Single bullet limitation (by design)
+* Text mode graphics only
+* No enemy bullets
+* Single difficulty level
+* 10 enemies maximum
+
+== Future Enhancements
+
+Possible improvements for future versions:
+
+* Multiple difficulty levels
+* Player lives system
+* Enemy bullets
+* Multiple rows of enemies
+* High score save feature
+* Player-defined graphics (PMGS)
+* Sound music on title screen
+
+== Credits
+
+=== Development
+
+* Original Code: Classic Atari BASIC programming
+* Bug Fixes & Optimization: 2024
+* Platform: Atari 8-bit family
+
+=== Inspiration
+
+Classic arcade games:
+* Space Invaders (1978)
+* Galaxian (1979)
+* Galaga (1981)
+
+== License
+
+This code is provided as-is for educational and entertainment purposes. Feel free to modify, share, and learn from it.
+
+== Additional Resources
+
+=== Atari BASIC Reference
+
+* Atari BASIC Reference Manual
+* Atari BASIC XL/XE documentation
+* De Re Atari - Hardware programming guide
+
+=== Online Communities
+
+* AtariAge Forums
+* Atari 8-bit Facebook Groups
+* Classic Gaming Discord servers
+
+=== Emulators
+
+To run this game on modern computers:
+
+* **Altirra** (Windows) - Most accurate
+* **Atari800** (Cross-platform) - Open source
+* **Atari800MacX** (macOS) - Native Mac version
+
+== Contact & Support
+
+For questions, bug reports, or to share your high scores, visit your local Atari user group or online community forums.
+
+---
+
+*Enjoy the game and happy retro gaming!* 🚀👾
+
+---
+
+_Last Updated: December 2024_
